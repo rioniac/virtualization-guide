@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop Motherboard BIOS Virtualization Guides — By Brand</title>
+  <meta name="description" content="Step-by-step guides to enable virtualization in BIOS for ASUS, Gigabyte, MSI, ASRock, Biostar, and EVGA desktop motherboards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Virtualization Guide
+      </a>
+      <div class="nav-links">
+        <a href="../detect.html">Identify My System</a>
+        <button id="theme-toggle">🌙 Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a href="../index.html" class="back-link">&larr; Back to Home</a>
+
+    <h1>Desktop Motherboard Brands</h1>
+    <p class="subtitle">Select your motherboard manufacturer for step-by-step BIOS virtualization instructions.</p>
+
+    <div class="brand-grid">
+      <a href="asus.html" class="brand-card">
+        <div class="brand-name">ASUS</div>
+        <div class="brand-key">BIOS: <kbd>F2</kbd> or <kbd>Del</kbd></div>
+      </a>
+      <a href="gigabyte.html" class="brand-card">
+        <div class="brand-name">Gigabyte</div>
+        <div class="brand-key">BIOS: <kbd>Del</kbd></div>
+      </a>
+      <a href="msi.html" class="brand-card">
+        <div class="brand-name">MSI</div>
+        <div class="brand-key">BIOS: <kbd>Del</kbd></div>
+      </a>
+      <a href="asrock.html" class="brand-card">
+        <div class="brand-name">ASRock</div>
+        <div class="brand-key">BIOS: <kbd>F2</kbd> or <kbd>Del</kbd></div>
+      </a>
+      <a href="biostar.html" class="brand-card">
+        <div class="brand-name">Biostar</div>
+        <div class="brand-key">BIOS: <kbd>F6</kbd> or <kbd>Del</kbd></div>
+      </a>
+      <a href="evga.html" class="brand-card">
+        <div class="brand-name">EVGA</div>
+        <div class="brand-key">BIOS: <kbd>Del</kbd></div>
+      </a>
+    </div>
+
+    <div class="note-card" style="margin-top: 32px;">
+      <strong>Don't know your motherboard?</strong> Use the <a href="../detect.html">Identify My System</a> guide. Run <code>wmic baseboard get manufacturer, product</code> in Command Prompt to find your motherboard brand and model.
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com">View on GitHub</a> &mdash; Built to help everyone enable virtualization.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

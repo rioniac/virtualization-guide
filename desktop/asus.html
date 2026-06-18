@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASUS Motherboard — Enable Virtualization in BIOS | Step-by-Step</title>
+  <meta name="description" content="Step-by-step guide to enable Intel VT-x or AMD SVM Mode in ASUS motherboard BIOS (ROG, TUF, Prime, ProArt). BIOS key: F2 or Del.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Virtualization Guide
+      </a>
+      <div class="nav-links">
+        <a href="../detect.html">Identify My System</a>
+        <button id="theme-toggle">🌙 Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a href="index.html" class="back-link">&larr; All Motherboards</a>
+
+    <h1>ASUS — Enable Virtualization</h1>
+
+    <div class="bios-key-card card">
+      <h2>BIOS Key:</h2>
+      <kbd>F2</kbd> or <kbd>Del</kbd>
+      <span class="alt-method">Also try <kbd>F9</kbd> for some older models</span>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h2>How to Enter BIOS</h2>
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Restart your PC and press <kbd>F2</kbd> or <kbd>Del</kbd> repeatedly</strong>
+            <p>Press the key immediately after the motherboard logo appears.</p>
+          </li>
+          <li>
+            <strong>Windows recovery method</strong>
+            <p>Hold <kbd>Shift</kbd> while clicking <strong>Restart</strong> → Troubleshoot → Advanced Options → UEFI Firmware Settings → Restart.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Enable Virtualization (UEFI BIOS)</h2>
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Switch to Advanced Mode</strong>
+            <p>If you land on <strong>EZ Mode</strong>, press <kbd>F7</kbd> to switch to <strong>Advanced Mode</strong>.</p>
+          </li>
+          <li>
+            <strong>Go to Advanced → CPU Configuration</strong>
+            <p>Navigate to the <strong>Advanced</strong> tab, then select <strong>CPU Configuration</strong>.</p>
+          </li>
+          <li>
+            <strong>Find the virtualization setting</strong>
+            <p>Look for <strong>Intel Virtualization Technology</strong> (Intel CPUs) or <strong>SVM Mode</strong> (AMD CPUs).</p>
+          </li>
+          <li>
+            <strong>Enable it</strong>
+            <p>Press <kbd>Enter</kbd> and set it to <strong>Enabled</strong>.</p>
+          </li>
+          <li>
+            <strong>Also enable VT-d or IOMMU</strong>
+            <p>Enable <strong>Intel VT-d</strong> (Intel) or <strong>IOMMU</strong> (AMD) if available — these improve virtual machine performance.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card verification-section">
+      <h2>Verify It's Enabled</h2>
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Save and exit</strong>
+            <p>Press <kbd>F10</kbd> and select <strong>Yes</strong> to save changes and restart.</p>
+          </li>
+          <li>
+            <strong>Boot into Windows</strong>
+            <p>Open Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>).</p>
+          </li>
+          <li>
+            <strong>Check the Performance tab</strong>
+            <p>Select <strong>CPU</strong> and look for <strong>"Virtualization: Enabled"</strong>.</p>
+          </li>
+          <li>
+            <strong>Command line check</strong>
+            <p>Run: <code>systeminfo | findstr /C:"Virtualization Enabled"</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <strong>ROG / TUF / Prime / ProArt:</strong> All ASUS motherboard series use the same UEFI BIOS interface. The path is identical across models. On older AM3+ or LGA 1155-era boards using the legacy BIOS interface, look under <strong>Advanced → CPU Configuration → Intel Virtualization Technology</strong>.
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com">View on GitHub</a> &mdash; Built to help everyone enable virtualization.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

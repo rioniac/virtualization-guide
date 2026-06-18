@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enable Virtualization in BIOS — Step-by-Step Guide</title>
+  <meta name="description" content="Step-by-step guides to enable Intel VT-x or AMD-V hardware virtualization in your BIOS. Covers all major laptop and desktop motherboard manufacturers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Virtualization Guide
+      </a>
+      <div class="nav-links">
+        <a href="detect.html">Identify My System</a>
+        <button id="theme-toggle">🌙 Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Enable Hardware Virtualization</h1>
+      <p>Virtualization (Intel VT-x or AMD-V) lets your PC run virtual machines, Windows Subsystem for Linux, Android emulators, and more. This setting is disabled by default on many computers.</p>
+    </section>
+
+    <div class="card-grid card-grid-2" style="margin-bottom: 48px;">
+      <a href="laptop/" class="card category-card">
+        <span class="icon">💻</span>
+        <h2>I Have a Laptop</h2>
+        <p>Dell, HP, Lenovo, ASUS, Acer, MSI, Razer, Surface, Samsung, LG, Huawei</p>
+      </a>
+      <a href="desktop/" class="card category-card">
+        <span class="icon">🖥️</span>
+        <h2>I Have a Desktop PC</h2>
+        <p>ASUS, Gigabyte, MSI, ASRock, Biostar, EVGA motherboards</p>
+      </a>
+    </div>
+
+    <div class="card-grid card-grid-3" style="margin-bottom: 32px;">
+      <div class="card">
+        <h3>What is Virtualization?</h3>
+        <p>A CPU feature that allows your processor to run multiple operating systems simultaneously, enabling virtual machines to run efficiently.</p>
+      </div>
+      <div class="card">
+        <h3>Why Enable It?</h3>
+        <p>Required for Docker, WSL2, Android Studio emulators, VMware, VirtualBox, Hyper-V, and Windows Sandbox.</p>
+      </div>
+      <div class="card">
+        <h3>Quick Check</h3>
+        <p>Open Task Manager → Performance tab → CPU. Look for <strong>"Virtualization: Enabled"</strong> at the bottom-right.</p>
+      </div>
+    </div>
+
+    <div class="card" style="text-align: center;">
+      <h3>Don't Know Your Manufacturer?</h3>
+      <p>We'll help you identify your system's motherboard and BIOS information using built-in Windows tools.</p>
+      <a href="detect.html" style="display: inline-block; background: var(--primary); color: var(--text-on-primary); padding: 10px 28px; border-radius: 24px; font-weight: 500; margin-top: 8px;">Identify My System</a>
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com">View on GitHub</a> &mdash; Built to help everyone enable virtualization.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft Surface — Enable Virtualization in UEFI | Step-by-Step</title>
+  <meta name="description" content="Step-by-step guide to enable virtualization in Microsoft Surface UEFI (Surface Pro, Laptop, Book, Go, Studio). BIOS key: Volume Up + Power.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Virtualization Guide
+      </a>
+      <div class="nav-links">
+        <a href="../detect.html">Identify My System</a>
+        <button id="theme-toggle">🌙 Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a href="index.html" class="back-link">&larr; All Laptops</a>
+
+    <h1>Microsoft Surface — Enable Virtualization</h1>
+
+    <div class="bios-key-card card">
+      <h2>UEFI Key:</h2>
+      <kbd>Volume Up + Power</kbd>
+      <span class="alt-method">Hold both simultaneously</span>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h2>How to Enter UEFI</h2>
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Shut down your Surface completely</strong>
+            <p>Make sure the device is off, not in sleep or hibernation.</p>
+          </li>
+          <li>
+            <strong>Press and hold Volume Up</strong>
+            <p>While holding the <strong>Volume Up</strong> button, press and release the <strong>Power</strong> button.</p>
+          </li>
+          <li>
+            <strong>Continue holding Volume Up</strong>
+            <p>Keep holding it until the UEFI menu appears (about 10-15 seconds), then release.</p>
+          </li>
+          <li>
+            <strong>Windows recovery method</strong>
+            <p>Hold <kbd>Shift</kbd> while clicking <strong>Restart</strong> → Troubleshoot → Advanced Options → UEFI Firmware Settings → Restart.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Enable Virtualization</h2>
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Select Boot Configuration</strong>
+            <p>In the Surface UEFI, navigate to the <strong>Boot Configuration</strong> tab (touch or use the keyboard).</p>
+          </li>
+          <li>
+            <strong>Find Enable Virtualization</strong>
+            <p>Look for the <strong>Enable Virtualization</strong> toggle switch.</p>
+          </li>
+          <li>
+            <strong>Turn it On</strong>
+            <p>Set the toggle to <strong>On</strong>. It's clearly labeled.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card verification-section">
+      <h2>Verify It's Enabled</h2>
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Exit UEFI</strong>
+            <p>Go to the <strong>Exit</strong> tab and choose <strong>Restart Now</strong>.</p>
+          </li>
+          <li>
+            <strong>Boot into Windows</strong>
+            <p>Open Task Manager (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>).</p>
+          </li>
+          <li>
+            <strong>Check the Performance tab</strong>
+            <p>Select <strong>CPU</strong> and look for <strong>"Virtualization: Enabled"</strong>.</p>
+          </li>
+          <li>
+            <strong>Command line check</strong>
+            <p>Run: <code>systeminfo | findstr /C:"Virtualization Enabled"</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <strong>Surface-specific notes:</strong> The Surface UEFI interface uses a unique design — it's touch-friendly and the settings are presented as simple on/off toggles. Surface devices are all Intel-based, so virtualization is always labeled as "Enable Virtualization." There is no separate AMD/SVM section.
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com">View on GitHub</a> &mdash; Built to help everyone enable virtualization.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

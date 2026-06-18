@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identify Your Motherboard &amp; BIOS — Virtualization Guide</title>
+  <meta name="description" content="Learn how to find your motherboard manufacturer, model, and BIOS version using built-in Windows tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Virtualization Guide
+      </a>
+      <div class="nav-links">
+        <a href="detect.html">Identify My System</a>
+        <button id="theme-toggle">🌙 Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+
+    <h1>Identify Your System</h1>
+    <p class="subtitle">Three ways to find your motherboard manufacturer, model, and BIOS version using tools already on your Windows PC.</p>
+
+    <h2 class="section-title">Method 1: System Information (Easiest)</h2>
+    <div class="card" style="margin-bottom: 32px;">
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Open the Run dialog</strong>
+            <p>Press <kbd>Windows</kbd> + <kbd>R</kbd> on your keyboard.</p>
+          </li>
+          <li>
+            <strong>Launch System Information</strong>
+            <p>Type <code>msinfo32</code> and press <kbd>Enter</kbd>.</p>
+          </li>
+          <li>
+            <strong>Find your system info</strong>
+            <p>In the <strong>System Summary</strong> section, look for these fields:</p>
+            <ul style="list-style: none; margin-top: 8px;">
+              <li>• <strong>System Manufacturer</strong> — Your PC or motherboard brand</li>
+              <li>• <strong>System Model</strong> — Your exact model number</li>
+              <li>• <strong>BIOS Version/Date</strong> — Your BIOS vendor and version</li>
+              <li>• <strong>BaseBoard Manufacturer</strong> — Motherboard brand (if not listed above)</li>
+              <li>• <strong>BaseBoard Product</strong> — Motherboard model number</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="section-title">Method 2: Command Prompt</h2>
+    <div class="card" style="margin-bottom: 32px;">
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Open Command Prompt</strong>
+            <p>Press <kbd>Windows</kbd> + <kbd>R</kbd>, type <code>cmd</code>, and press <kbd>Enter</kbd>.</p>
+          </li>
+          <li>
+            <strong>Check motherboard info</strong>
+            <p>Type (or copy-paste) this command and press <kbd>Enter</kbd>:</p>
+            <pre><code>wmic baseboard get manufacturer, product</code></pre>
+            <p>You'll see your motherboard's manufacturer and model name.</p>
+          </li>
+          <li>
+            <strong>Check BIOS version</strong>
+            <p>Type this command and press <kbd>Enter</kbd>:</p>
+            <pre><code>wmic bios get manufacturer, smbiosbiosversion, releasedate</code></pre>
+            <p>This shows your BIOS vendor, version number, and release date.</p>
+          </li>
+          <li>
+            <strong>Full system info (alternative)</strong>
+            <p>You can also use this command for a complete overview:</p>
+            <pre><code>systeminfo | findstr /B /C:"System Manufacturer" /C:"System Model" /C:"BIOS Version"</code></pre>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="section-title">Method 3: PowerShell</h2>
+    <div class="card" style="margin-bottom: 32px;">
+      <div class="steps">
+        <ol>
+          <li>
+            <strong>Open PowerShell</strong>
+            <p>Press <kbd>Windows</kbd> + <kbd>X</kbd> and select <strong>Windows Terminal</strong> or <strong>PowerShell</strong>.</p>
+          </li>
+          <li>
+            <strong>Get motherboard details</strong>
+            <p>Run this command:</p>
+            <pre><code>Get-CimInstance -ClassName Win32_BaseBoard | Select-Object Manufacturer, Product, Version, SerialNumber</code></pre>
+          </li>
+          <li>
+            <strong>Get BIOS details</strong>
+            <p>Run this command:</p>
+            <pre><code>Get-CimInstance -ClassName Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate</code></pre>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="section-title">BIOS Key Reference</h2>
+    <p>Once you know your manufacturer, use this quick reference to enter BIOS:</p>
+    <div class="two-col-layout">
+      <div class="card">
+        <h3>Laptop Brands</h3>
+        <table style="width:100%; border-collapse: collapse; font-size: 0.9rem;">
+          <tr><td style="padding: 6px 0;"><strong>Dell</strong></td><td style="text-align: right;"><kbd>F2</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>HP</strong></td><td style="text-align: right;"><kbd>F10</kbd> or <kbd>Esc</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Lenovo</strong></td><td style="text-align: right;"><kbd>F1</kbd> or <kbd>F2</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>ASUS</strong></td><td style="text-align: right;"><kbd>F2</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Acer</strong></td><td style="text-align: right;"><kbd>F2</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>MSI</strong></td><td style="text-align: right;"><kbd>Del</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Razer</strong></td><td style="text-align: right;"><kbd>F2</kbd> or <kbd>F1</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Surface</strong></td><td style="text-align: right;">Vol Up + Power</td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Samsung</strong></td><td style="text-align: right;"><kbd>F2</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>LG</strong></td><td style="text-align: right;"><kbd>F2</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Huawei</strong></td><td style="text-align: right;"><kbd>F2</kbd></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Desktop Motherboards</h3>
+        <table style="width:100%; border-collapse: collapse; font-size: 0.9rem;">
+          <tr><td style="padding: 6px 0;"><strong>ASUS</strong></td><td style="text-align: right;"><kbd>F2</kbd> or <kbd>Del</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Gigabyte</strong></td><td style="text-align: right;"><kbd>Del</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>MSI</strong></td><td style="text-align: right;"><kbd>Del</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>ASRock</strong></td><td style="text-align: right;"><kbd>F2</kbd> or <kbd>Del</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>Biostar</strong></td><td style="text-align: right;"><kbd>F6</kbd> or <kbd>Del</kbd></td></tr>
+          <tr><td style="padding: 6px 0;"><strong>EVGA</strong></td><td style="text-align: right;"><kbd>Del</kbd></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <strong>Can't enter BIOS?</strong> On Windows 10/11, hold <kbd>Shift</kbd> while clicking <strong>Restart</strong>. This boots you into recovery mode. Go to <strong>Troubleshoot → Advanced Options → UEFI Firmware Settings → Restart</strong>.
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com">View on GitHub</a> &mdash; Built to help everyone enable virtualization.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
